@@ -1,5 +1,27 @@
 # MaziMeal
 
+Full-stack nutrition and recipe platform built for **MaziMeal**, an early-stage startup, as the Carnegie Mellon Heinz College capstone project (Fall 2026, team of 5). The founder's 54 research-based nutrition rules are matched to recipes by a deterministic rules engine and an LLM agent pipeline, and every AI change goes through a human reviewer before it reaches a cook.
+
+## At a glance
+
+- **Delivered to a real client.** Built over one semester with biweekly founder meetings, from requirements to client acceptance and a full handoff of the deployment, codebase and database ([docs/HANDOFF.md](docs/HANDOFF.md)).
+- **Production-shaped stack.** React + Vite frontend on Vercel, FastAPI backend on Render, PostgreSQL on Supabase (also the auth provider), with 735 pytest tests that run without a database.
+- **Human-in-the-loop AI.** A reviewer starts an AI rewrite for one recipe, watches the pipeline run, and approves or rejects each proposed change against the original. Rules can be changed only through an admin queue.
+- **Measured AI value.** On 20 recipes scored against the nutritionist's answer key, the AI optimizer found the applicable rules with **0.73 recall vs. 0.07** for the static rules engine, at similar precision ([evaluation report](evaluation/Evaluation%20report.md)).
+
+## My contribution (Kevin Chien)
+
+I was the **front-end and back-end developer** and the bridge between the product and the AI pipeline:
+
+- **Frontend (`web/`).** The newer screens under `web/src/features/{cook,recipes,recommend,review,admin}/`: the cook view, recipe index, recommendations, the reviewer workflow and the rules admin.
+- **Backend (`api/`).** The FastAPI service that serves the screens, mounts the rules engine, stores review records and guards generated text, plus the endpoint that runs the AI optimizer (`api/app/enhancement_runs.py`).
+- **AI integration.** Worked with the AI pipeline owner on the interface between the product and the optimizer, so the pipeline can run, be absent or have no API key without breaking the app.
+- **Deployment and handoff.** Vercel, Render and Supabase setup, and the handoff of servers, code and database to the client's engineer.
+
+The AI optimizer itself (`pipeline/`) and its evaluation (`evaluation/`) were built and run by a teammate; the recommendation database (`recommender/`) by another workstream. [docs/HANDOFF.md](docs/HANDOFF.md) has the full ownership map.
+
+## How it works
+
 Nutrition planning. A household says who it is feeding; the database holds 400
 recipes, their ingredients, their nutrition, and 54 rules drawn from nutrition
 research. The product's job is to match the rules to the recipe in front of a
